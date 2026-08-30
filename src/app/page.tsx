@@ -27,7 +27,7 @@ export default function Home() {
             <nav className="hidden items-center gap-10 md:flex">
               {NAV_LINKS.map((link) => (
                 
-                <a  
+                <a 
                 key={link}
                   href="#"
                   className="group relative font-mono text-[11px] font-bold tracking-widest"
@@ -40,13 +40,13 @@ export default function Home() {
           </header>
 
           <section className="relative min-h-[560px] overflow-hidden px-6 pb-16 pt-4 sm:px-10 lg:min-h-[640px] lg:px-14">
-            <Sparkle className="pointer-events-none absolute left-[46%] top-[10%] h-3 w-3 text-ink" />
-            <Sparkle className="pointer-events-none absolute right-[10%] top-[6%] h-3 w-3 text-ink" />
+            <Sparkle className="pointer-events-none absolute left-[46%] top-[10%] hidden h-3 w-3 text-ink lg:block" />
+            <Sparkle className="pointer-events-none absolute right-[10%] top-[6%] hidden h-3 w-3 text-ink lg:block" />
 
-            <div className="pointer-events-none absolute left-[2%] top-[22%] h-[34%] w-[19%] min-h-[150px] min-w-[130px] rounded-[48%_52%_55%_45%/58%_42%_58%_42%] bg-ink" />
-            <Alien className="pointer-events-none absolute left-[4.5%] top-[27%] h-[24%] min-h-[115px] w-auto" />
+            <div className="pointer-events-none absolute left-[2%] top-[22%] hidden h-[34%] w-[19%] min-h-[150px] min-w-[130px] rounded-[48%_52%_55%_45%/58%_42%_58%_42%] bg-ink lg:block" />
+            <Alien className="pointer-events-none absolute left-[4.5%] top-[27%] hidden h-[24%] min-h-[115px] w-auto lg:block" />
 
-            <RingedPlanet className="pointer-events-none absolute -right-[4%] top-[4%] h-[42%] min-h-[200px] w-auto" />
+            <RingedPlanet className="pointer-events-none absolute -right-[4%] top-[4%] hidden h-[42%] min-h-[200px] w-auto lg:block" />
 
             <div className="relative z-10 mx-auto max-w-md pt-14 text-center sm:pt-16 lg:absolute lg:left-[28%] lg:top-[20%] lg:mx-0 lg:max-w-lg lg:pt-0 lg:text-left">
               <h1 className="text-[15vw] leading-[0.85] font-display sm:text-[9vw] lg:text-[80px]">
@@ -63,16 +63,16 @@ export default function Home() {
               </p>
             </div>
 
-            <CraterMoon className="pointer-events-none absolute -left-[4%] bottom-[2%] h-[27%] min-h-[125px] w-auto" />
+            <CraterMoon className="pointer-events-none absolute -left-[4%] bottom-[2%] hidden h-[27%] min-h-[125px] w-auto lg:block" />
 
-            <Ufo className="pointer-events-none absolute left-[26%] bottom-[15%] h-[12%] min-h-[65px] w-auto" />
+            <Ufo className="pointer-events-none absolute left-[26%] bottom-[15%] hidden h-[12%] min-h-[65px] w-auto lg:block" />
 
-            <Telescope className="pointer-events-none absolute left-[49%] bottom-0 h-[21%] min-h-[105px] w-auto" />
+            <Telescope className="pointer-events-none absolute left-[49%] bottom-0 hidden h-[21%] min-h-[105px] w-auto lg:block" />
 
-            <div className="pointer-events-none absolute -right-[3%] -bottom-[4%] h-[40%] w-[28%] min-h-[190px] min-w-[170px] rounded-[52%_48%_46%_54%/56%_44%_56%_44%] bg-ink/90" />
-            <Astronaut className="pointer-events-none absolute right-[6%] bottom-0 z-10 h-[46%] min-h-[230px] w-auto" />
+            <div className="pointer-events-none absolute -right-[3%] -bottom-[4%] hidden h-[40%] w-[28%] min-h-[190px] min-w-[170px] rounded-[52%_48%_46%_54%/56%_44%_56%_44%] bg-ink/90 lg:block" />
+            <Astronaut className="pointer-events-none absolute right-[6%] bottom-0 z-10 hidden h-[46%] min-h-[230px] w-auto lg:block" />
 
-            <CraterMoon className="pointer-events-none absolute right-[16%] bottom-[3%] h-[9%] min-h-[42px] w-auto" />
+            <CraterMoon className="pointer-events-none absolute right-[16%] bottom-[3%] hidden h-[9%] min-h-[42px] w-auto lg:block" />
           </section>
         </main>
       </div>
