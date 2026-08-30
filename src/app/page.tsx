@@ -3,6 +3,7 @@ import { Astronaut } from "@/components/icons/Astronaut";
 import { CometIcon } from "@/components/icons/CometIcon";
 import { CraterMoon } from "@/components/icons/CraterMoon";
 import { LogoMark } from "@/components/icons/LogoMark";
+import { MobileNav } from "@/components/MobileNav";
 import { OrbitIcon } from "@/components/icons/OrbitIcon";
 import { RingedPlanet } from "@/components/icons/RingedPlanet";
 import { Sparkle } from "@/components/icons/Sparkle";
@@ -27,7 +28,7 @@ export default function Home() {
             <nav className="hidden items-center gap-10 md:flex">
               {NAV_LINKS.map((link) => (
                 
-                <a 
+                <a  
                 key={link}
                   href="#"
                   className="group relative font-mono text-[11px] font-bold tracking-widest"
@@ -37,6 +38,8 @@ export default function Home() {
                 </a>
               ))}
             </nav>
+
+            <MobileNav links={NAV_LINKS} />
           </header>
 
           <section className="relative min-h-[560px] overflow-hidden px-6 pb-16 pt-4 sm:px-10 lg:min-h-[640px] lg:px-14">
