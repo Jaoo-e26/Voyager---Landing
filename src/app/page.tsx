@@ -119,6 +119,34 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <footer className="border-t border-paper/15 bg-ink px-6 py-12 text-paper sm:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-8 md:flex-row md:items-start">
+          <div className="flex items-center gap-2.5">
+            <LogoMark className="h-6 w-6 text-paper" />
+            <span className="font-mono text-sm font-bold tracking-widest">
+              VOYAGER
+            </span>
+          </div>
+
+          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            {NAV_LINKS.map((link) => (
+              
+              <a  
+              key={link}
+                href="#"
+                className="font-mono text-[11px] font-bold tracking-widest text-paper/70 hover:text-paper"
+              >
+                {link.toUpperCase()}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <p className="mt-10 text-center font-mono text-[11px] text-paper/50">
+          © {new Date().getFullYear()} VOYAGER. Built for explorers.
+        </p>
+      </footer>
     </>
   );
 }
