@@ -27,12 +27,13 @@ export const metadata: Metadata = {
   title: "Voyager — Explore the Space",
   description:
     "A space-themed landing page with hand-crafted SVG illustrations, responsive layout, and a poster-inspired black-and-white design system.",
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://voyager-landing-three.vercel.app"),
   openGraph: {
     title: "Voyager — Explore the Space",
     description:
       "A space-themed landing page with hand-crafted SVG illustrations and responsive layout.",
     type: "website",
+    url: "https://voyager-landing-three.vercel.app",
   },
 };
 
