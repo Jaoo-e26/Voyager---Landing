@@ -3,11 +3,15 @@ import { Header } from "@/components/Header";
 import { HeroScene } from "@/components/HeroScene";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { LogoMark } from "@/components/icons";
+import { NewsletterForm } from "@/components/NewsletterForm";
 
 export default function Home() {
   return (
     <>
-      <div className="flex flex-1 items-center justify-center bg-background px-4 py-6 sm:px-6 sm:py-10 lg:px-12 lg:py-16">
+      <div
+        id="hero"
+        className="flex flex-1 items-center justify-center bg-background px-4 py-6 sm:px-6 sm:py-10 lg:px-12 lg:py-16"
+      >
         <main
           id="main-content"
           className="relative w-full max-w-[1400px] overflow-hidden rounded-[28px] border-4 border-ink bg-paper shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)]"
@@ -31,12 +35,18 @@ export default function Home() {
               <p className="mt-4 font-mono text-[11px] font-bold tracking-[0.16em] text-ink/80">
                 — JAMES SINGLETON
               </p>
+              <a
+                href="#features"
+                className="mt-8 inline-flex items-center gap-2 rounded-md border-2 border-ink bg-ink px-6 py-3 font-mono text-sm font-bold tracking-[0.12em] text-paper transition-colors hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                EXPLORE FEATURES ↓
+              </a>
             </div>
           </section>
         </main>
       </div>
 
-      <section className="section section--dark">
+      <section id="features" className="section section--dark">
         <div className="container text-center">
           <p className="section-kicker text-paper/70">Why Voyager</p>
           <h2 className="section-heading mt-4 text-4xl sm:text-5xl">BUILT FOR EXPLORERS</h2>
@@ -45,23 +55,40 @@ export default function Home() {
         <FeatureGrid />
       </section>
 
-      <footer className="section section--dark border-t border-paper/15">
+      <section id="newsletter" className="section">
+        <div className="container text-center">
+          <p className="section-kicker text-ink/70">Stay in orbit</p>
+          <h2 className="section-heading mt-4 text-3xl sm:text-4xl">GET MISSION UPDATES</h2>
+          <p className="body-copy mx-auto mt-4 max-w-md text-sm sm:text-base">
+            Join the crew. One email per launch — no spam, unsubscribe anytime.
+          </p>
+          <NewsletterForm />
+        </div>
+      </section>
+
+      <footer id="footer" className="section section--dark border-t border-paper/15">
         <div className="container flex flex-col items-center justify-between gap-8 md:flex-row md:items-start">
           <div className="flex items-center gap-2.5">
-            <LogoMark className="h-6 w-6 text-paper" />
-            <span className="font-mono text-sm font-bold tracking-[0.18em]">
-              VOYAGER
-            </span>
+            <a
+              href="#hero"
+              className="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+              aria-label="Voyager home"
+            >
+              <LogoMark className="h-6 w-6 text-paper" />
+              <span className="font-mono text-sm font-bold tracking-[0.18em]">
+                VOYAGER
+              </span>
+            </a>
           </div>
 
           <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3" aria-label="Footer navigation">
             {NAV_LINKS.map((link) => (
               <a
-                key={link}
-                href="#"
-                className="font-mono text-[11px] font-bold tracking-[0.16em] text-paper/70 hover:text-paper"
+                key={link.label}
+                href={link.href}
+                className="font-mono text-[11px] font-bold tracking-[0.16em] text-paper/70 transition-colors hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
               >
-                {link.toUpperCase()}
+                {link.label.toUpperCase()}
               </a>
             ))}
           </nav>
@@ -69,6 +96,14 @@ export default function Home() {
 
         <p className="mt-10 text-center font-mono text-[11px] text-paper/50">
           © {new Date().getFullYear()} VOYAGER. Built for explorers.
+        </p>
+        <p className="mt-2 text-center">
+          <a
+            href="#hero"
+            className="font-mono text-[11px] text-paper/40 transition-colors hover:text-paper/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+          >
+            ↑ Back to top
+          </a>
         </p>
       </footer>
     </>
