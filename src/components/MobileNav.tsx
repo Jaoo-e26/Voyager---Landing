@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { NavLink } from "@/data/navigation";
 
-export function MobileNav({ links }: { links: string[] }) {
+export function MobileNav({ links }: { links: readonly NavLink[] }) {
   const [open, setOpen] = useState(false);
 
   return (

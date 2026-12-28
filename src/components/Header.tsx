@@ -1,0 +1,34 @@
+import type { ComponentType } from "react";
+import { LogoMark } from "@/components/icons";
+
+interface HeaderProps {
+  links: readonly string[];
+}
+
+export function Header({ links }: HeaderProps) {
+  return (
+    <header className="relative z-20 flex items-center justify-between gap-4 border-b border-ink/10 px-5 py-5 sm:px-8 lg:px-14 lg:py-6">
+      <a href="#" className="flex items-center gap-2.5" aria-label="Voyager home">
+        <LogoMark className="h-7 w-7 text-ink" />
+        <span className="font-mono text-sm font-bold tracking-[0.18em]">
+          VOYAGER
+        </span>
+      </a>
+
+      <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
+        {links.map((link) => (
+          <a
+            key={link}
+            href="#"
+            className="group relative font-mono text-[11px] font-bold tracking-[0.16em]"
+          >
+            {link.toUpperCase()}
+            <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-ink transition-all duration-300 group-hover:w-full" />
+          </a>
+        ))}
+      </nav>
+
+      <MobileNav links={links} />
+    </header>
+  );
+}
