@@ -1,4 +1,3 @@
-import type { ComponentType } from "react";
 import { LogoMark } from "@/components/icons";
 
 interface HeaderProps {
