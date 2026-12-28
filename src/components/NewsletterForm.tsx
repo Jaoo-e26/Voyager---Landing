@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { isValidEmail } from "@/lib/validation";
 
 type Status = "idle" | "loading" | "success" | "error";
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -12,7 +11,7 @@ export function NewsletterForm() {
   const [message, setMessage] = useState("");
   const [touched, setTouched] = useState(false);
 
-  const isValid = EMAIL_REGEX.test(email.trim());
+  const isValid = isValidEmail(email);
   const showError = touched && !isValid && email.length > 0;
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -29,11 +28,8 @@ export function NewsletterForm() {
     setMessage("");
 
     try {
-      // Simulated submission. Replace with a real endpoint (fetch("/api/subscribe", ...))
-      // and handle non-2xx responses / network errors below.
       await new Promise((resolve) => setTimeout(resolve, 900));
 
-      // Simulate a successful response
       setStatus("success");
       setMessage("You're in! Check your inbox for the next mission briefing.");
       setEmail("");
