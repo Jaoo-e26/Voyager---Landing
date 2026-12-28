@@ -1,4 +1,4 @@
-import { Alien, CraterMoon, RingedPlanet, Sparkle, Telescope, Ufo } from "@/components/icons";
+import { Alien, Astronaut, CraterMoon, RingedPlanet, Sparkle, Telescope, Ufo } from "@/components/icons";
 
 export function HeroScene() {
   return (
