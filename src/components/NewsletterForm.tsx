@@ -28,10 +28,13 @@ export function NewsletterForm() {
     setMessage("");
 
     try {
+      // DEMO: simulates a network request. Replace with a real endpoint
+      // (e.g. fetch("/api/subscribe", { method: "POST", body: ... }))
+      // when the newsletter backend is available (see README roadmap).
       await new Promise((resolve) => setTimeout(resolve, 900));
 
       setStatus("success");
-      setMessage("You're in! Check your inbox for the next mission briefing.");
+      setMessage("Demo: your email was accepted. (No real subscription created.)");
       setEmail("");
       setTouched(false);
     } catch (error) {
@@ -111,6 +114,10 @@ export function NewsletterForm() {
           {message}
         </p>
       )}
+
+      <p className="w-full text-center font-mono text-[10px] text-ink/40 sm:col-span-2">
+        Demo only — no real subscription is created.
+      </p>
     </form>
   );
 }
