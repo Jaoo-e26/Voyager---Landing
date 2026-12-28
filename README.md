@@ -23,10 +23,10 @@ A space-themed landing page rebuilt from a design reference using **Next.js**, *
 - ⚡ **Next.js App Router** — modern file-based routing, Server Components by default, and optimized font loading via `next/font/google`
 - 🖋️ **Custom type system** — Anton (display), Space Mono (UI/nav), and Work Sans (body) loaded and themed through Tailwind CSS variables
 - ✨ **Interactive details** — animated underline on nav hover, animated hamburger-to-close icon transition, smooth-scroll navigation
-- 📬 **Newsletter signup** — email validation with inline errors, loading/success/error feedback states
-- ♿ **Accessibility** — skip link, focus-visible styles, ARIA attributes, keyboard navigation (Escape to close menu)
+- 📬 **Newsletter signup (demo)** — email validation with inline errors, loading/success/error feedback states. The submission is simulated; a real backend is on the roadmap
+- ♿ **Accessibility** — skip link, focus-visible styles, focus trap in the mobile menu, ARIA attributes, keyboard navigation (Escape to close menu)
 - 🛡️ **Error boundary** — graceful fallback UI if a client component crashes
-- 🧪 **Tested** — Vitest + Testing Library covering validation, data integrity, and component rendering
+- 🧪 **Tested** — Vitest + Testing Library covering validation, data integrity, and form behavior
 - 🪐 **Custom favicon** — matching spiral logomark, served via Next.js's `icon.svg` convention
 
 ### Tech Stack
@@ -42,8 +42,8 @@ A space-themed landing page rebuilt from a design reference using **Next.js**, *
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/voyager-landing.git
-cd voyager-landing
+git clone https://github.com/Jaoo-e26/Voyager---Landing.git
+cd Voyager---Landing
 npm install
 ```
 
@@ -110,7 +110,7 @@ tests/
 
 1. **Hero** — full illustrated scene with the mission headline, byline, CTA, and layered SVG artwork
 2. **Why Voyager** — a dark, three-column feature grid highlighting the product's core value props
-3. **Newsletter** — email signup with validation and visual feedback
+3. **Newsletter** — email signup with validation and visual feedback (demo submission)
 4. **Footer** — logo, navigation, copyright, and back-to-top link
 
 ### Performance
@@ -125,6 +125,7 @@ tests/
 - Skip-to-main-content link
 - Focus-visible outlines on all interactive elements
 - ARIA labels and roles on navigation, dialog, and form
+- Focus trap keeps keyboard navigation inside the mobile menu while open
 - Keyboard support (Escape to close mobile menu)
 - `aria-live` region for form status announcements
 
@@ -133,7 +134,7 @@ tests/
 - [ ] Additional page sections (e.g. testimonials, pricing)
 - [ ] Stippled shading on remaining illustrations (planet, moon)
 - [ ] Swap illustrations for original source assets, if available
-- [ ] Real newsletter backend integration
+- [ ] Real newsletter backend integration (replace the demo submission)
 
 ### License
 
@@ -151,10 +152,10 @@ This project is for portfolio and learning purposes.
 - ⚡ **Next.js App Router** — roteamento moderno baseado em arquivos, Server Components por padrão e carregamento otimizado de fontes via `next/font/google`
 - 🖋️ **Sistema de tipos personalizado** — Anton (display), Space Mono (UI/nav) e Work Sans (body) carregadas e tematizadas via variáveis do Tailwind CSS
 - ✨ **Detalhes interativos** — sublinhado animado ao passar o mouse na nav, transição animada do ícone hambúrguer para fechar, navegação com scroll suave
-- 📬 **Cadastro de newsletter** — validação de email com erros inline, estados de feedback de carregamento/sucesso/erro
-- ♿ **Acessibilidade** — link de pular para o conteúdo principal, estilos focus-visible, atributos ARIA, navegação por teclado (Escape para fechar o menu)
+- 📬 **Cadastro de newsletter (demo)** — validação de email com erros inline, estados de feedback de carregamento/sucesso/erro. O envio é simulado; um backend real está no roadmap
+- ♿ **Acessibilidade** — link de pular para o conteúdo principal, estilos focus-visible, armadilha de foco no menu mobile, atributos ARIA, navegação por teclado (Escape para fechar o menu)
 - 🛡️ **Error boundary** — interface de fallback elegante caso um componente client falhe
-- 🧪 **Testado** — Vitest + Testing Library cobrindo validação, integridade de dados e renderização de componentes
+- 🧪 **Testado** — Vitest + Testing Library cobrindo validação, integridade de dados e comportamento do formulário
 - 🪐 **Favicon personalizado** — logomarca em espiral correspondente, servida via convenção `icon.svg` do Next.js
 
 ### Stack Tecnológica
@@ -170,8 +171,8 @@ This project is for portfolio and learning purposes.
 Clone o repositório e instale as dependências:
 
 ```bash
-git clone https://github.com/SEU-USUARIO/voyager-landing.git
-cd voyager-landing
+git clone https://github.com/Jaoo-e26/Voyager---Landing.git
+cd Voyager---Landing
 npm install
 ```
 
@@ -238,7 +239,7 @@ tests/
 
 1. **Hero** — cena ilustrada completa com headline da missão, assinatura, CTA e artwork SVG em camadas
 2. **Why Voyager** — grid de features de três colunas em fundo escuro destacando as propostas de valor
-3. **Newsletter** — cadastro de email com validação e feedback visual
+3. **Newsletter** — cadastro de email com validação e feedback visual (envio demo)
 4. **Footer** — logo, navegação, copyright e link de voltar ao topo
 
 ### Desempenho
@@ -253,6 +254,7 @@ tests/
 - Link de pular para o conteúdo principal
 - Contornos focus-visible em todos os elementos interativos
 - Labels e roles ARIA na navegação, dialog e formulário
+- Armadilha de foco mantém a navegação por teclado dentro do menu mobile enquanto aberto
 - Suporte a teclado (Escape para fechar o menu mobile)
 - Região `aria-live` para anúncios de status do formulário
 
@@ -261,7 +263,7 @@ tests/
 - [ ] Seções adicionais (ex: depoimentos, preços)
 - [ ] Sombreamento pontilhado nas ilustrações restantes (planeta, lua)
 - [ ] Substituir ilustrações por assets de origem, se disponíveis
-- [ ] Integração real com backend de newsletter
+- [ ] Integração real com backend de newsletter (substituir o envio demo)
 
 ### Licença
 
