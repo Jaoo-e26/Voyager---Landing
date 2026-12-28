@@ -1,6 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { describe, it, expect } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 describe("NewsletterForm", () => {
@@ -16,19 +15,19 @@ describe("NewsletterForm", () => {
     expect(button).not.toBeDisabled();
   });
 
-  it("shows inline error for invalid email on submit", async () => {
+  it("shows inline error for invalid email on submit", () => {
     render(<NewsletterForm />);
     const input = screen.getByPlaceholderText("you@example.com");
     const button = screen.getByRole("button", { name: /subscribe/i });
 
-    await userEvent.type(input, "not-an-email");
+    fireEvent.change(input, { target: { value: "not-an-email" } });
     fireEvent.click(button);
 
     expect(screen.getByText(/please enter a valid email address/i)).toBeInTheDocument();
     expect(input).toHaveAttribute("aria-invalid", "true");
   });
 
-  it("shows inline error for empty email on submit", async () => {
+  it("shows inline error for empty email on submit", () => {
     render(<NewsletterForm />);
     const button = screen.getByRole("button", { name: /subscribe/i });
 
@@ -37,12 +36,12 @@ describe("NewsletterForm", () => {
     expect(screen.getByText(/please enter a valid email address/i)).toBeInTheDocument();
   });
 
-  it("shows loading state while submitting", async () => {
+  it("shows loading state while submitting", () => {
     render(<NewsletterForm />);
     const input = screen.getByPlaceholderText("you@example.com");
     const button = screen.getByRole("button", { name: /subscribe/i });
 
-    await userEvent.type(input, "valid@example.com");
+    fireEvent.change(input, { target: { value: "valid@example.com" } });
     fireEvent.click(button);
 
     expect(screen.getByRole("button", { name: /subscribing/i })).toBeDisabled();
@@ -54,15 +53,10 @@ describe("NewsletterForm", () => {
     const input = screen.getByPlaceholderText("you@example.com");
     const button = screen.getByRole("button", { name: /subscribe/i });
 
-    await userEvent.type(input, "valid@example.com");
+    fireEvent.change(input, { target: { value: "valid@example.com" } });
     fireEvent.click(button);
 
-    await waitFor(
-      () => {
-        expect(screen.getByText(/you're in/i)).toBeInTheDocument();
-      },
-      { timeout: 2000 }
-    );
+    await screen.findByText(/you're in/i, {}, { timeout: 2000 });
 
     // Input should be cleared after success
     expect(input).toHaveValue("");
