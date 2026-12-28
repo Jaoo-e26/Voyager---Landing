@@ -11,7 +11,6 @@ const NewsletterForm = dynamic(
     loading: () => (
       <div className="mx-auto mt-8 h-12 w-full max-w-md animate-pulse rounded-md bg-ink/10" />
     ),
-    ssr: false,
   }
 );
 
