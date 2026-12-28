@@ -1,4 +1,5 @@
 import { LogoMark } from "@/components/icons";
+import { MobileNav } from "@/components/MobileNav";
 
 interface HeaderProps {
   links: readonly string[];
