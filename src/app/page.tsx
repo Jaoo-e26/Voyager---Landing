@@ -15,23 +15,25 @@ const NAV_LINKS = ["News", "Observing", "Resources & Education", "About Us"];
 export default function Home() {
   return (
     <>
-      <div className="flex flex-1 items-center justify-center bg-background p-4 sm:p-8 lg:p-12">
-        <main className="relative w-full max-w-[1400px] overflow-hidden rounded-[28px] border-[3px] border-ink bg-paper shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)]">
-          <header className="relative z-20 flex items-center justify-between px-6 py-6 sm:px-10 lg:px-14">
-            <div className="flex items-center gap-2.5">
+      <div className="flex flex-1 items-center justify-center bg-background px-4 py-6 sm:px-6 sm:py-10 lg:px-12 lg:py-16">
+        <main
+          id="main-content"
+          className="relative w-full max-w-[1400px] overflow-hidden rounded-[28px] border-4 border-ink bg-paper shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)]"
+        >
+          <header className="relative z-20 flex items-center justify-between gap-4 border-b border-ink/10 px-5 py-5 sm:px-8 lg:px-14 lg:py-6">
+            <a href="#" className="flex items-center gap-2.5" aria-label="Voyager home">
               <LogoMark className="h-7 w-7 text-ink" />
-              <span className="font-mono text-sm font-bold tracking-widest">
+              <span className="font-mono text-sm font-bold tracking-[0.18em]">
                 VOYAGER
               </span>
-            </div>
+            </a>
 
-            <nav className="hidden items-center gap-10 md:flex">
+            <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
               {NAV_LINKS.map((link) => (
-                
-                <a  
-                key={link}
+                <a
+                  key={link}
                   href="#"
-                  className="group relative font-mono text-[11px] font-bold tracking-widest"
+                  className="group relative font-mono text-[11px] font-bold tracking-[0.16em]"
                 >
                   {link.toUpperCase()}
                   <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-ink transition-all duration-300 group-hover:w-full" />
@@ -42,7 +44,7 @@ export default function Home() {
             <MobileNav links={NAV_LINKS} />
           </header>
 
-          <section className="relative min-h-[560px] overflow-hidden px-6 pb-16 pt-4 sm:px-10 lg:min-h-[640px] lg:px-14">
+          <section className="relative min-h-[520px] overflow-hidden px-5 pb-14 pt-6 sm:px-8 lg:min-h-[640px] lg:px-14 lg:pb-16 lg:pt-8">
             <Sparkle className="pointer-events-none absolute left-[46%] top-[10%] hidden h-3 w-3 text-ink lg:block" />
             <Sparkle className="pointer-events-none absolute right-[10%] top-[6%] hidden h-3 w-3 text-ink lg:block" />
 
@@ -51,17 +53,18 @@ export default function Home() {
 
             <RingedPlanet className="pointer-events-none absolute -right-[4%] top-[4%] hidden h-[42%] min-h-[200px] w-auto lg:block" />
 
-            <div className="relative z-10 mx-auto max-w-md pt-14 text-center sm:pt-16 lg:absolute lg:left-[28%] lg:top-[20%] lg:mx-0 lg:max-w-lg lg:pt-0 lg:text-left">
-              <h1 className="text-[15vw] leading-[0.85] font-display sm:text-[9vw] lg:text-[80px]">
+            <div className="relative z-10 mx-auto max-w-md pt-12 text-center sm:pt-16 lg:absolute lg:left-[28%] lg:top-[20%] lg:mx-0 lg:max-w-lg lg:pt-0 lg:text-left">
+              <p className="section-kicker mb-5 text-ink/70">Mission Briefing</p>
+              <h1 className="section-heading text-[16vw] sm:text-[11vw] lg:text-[80px]">
                 EXPLORE
                 <br />
                 THE SPACE
               </h1>
-              <p className="mx-auto mt-6 max-w-md font-mono text-[13px] leading-relaxed text-ink/80 lg:mx-0">
+              <p className="body-copy mx-auto mt-6 max-w-md text-sm sm:text-base lg:mx-0">
                 Many people sign up for affiliate programs with the hopes of
                 making some serious money.
               </p>
-              <p className="mt-4 font-mono text-[11px] font-bold tracking-widest">
+              <p className="mt-4 font-mono text-[11px] font-bold tracking-[0.16em] text-ink/80">
                 — JAMES SINGLETON
               </p>
             </div>
@@ -80,62 +83,57 @@ export default function Home() {
         </main>
       </div>
 
-      <section className="bg-ink px-6 py-20 text-paper sm:px-10 lg:px-14">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="font-mono text-[11px] font-bold tracking-widest text-paper/70">
-            WHY VOYAGER
-          </p>
-          <h2 className="mt-4 font-display text-4xl leading-none sm:text-5xl">
-            BUILT FOR EXPLORERS
-          </h2>
+      <section className="section section--dark">
+        <div className="container text-center">
+          <p className="section-kicker text-paper/70">Why Voyager</p>
+          <h2 className="section-heading mt-4 text-4xl sm:text-5xl">BUILT FOR EXPLORERS</h2>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-12 md:grid-cols-3">
-          <div className="text-center">
+        <div className="container mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 lg:mt-16 lg:gap-12">
+          <article className="text-center">
             <OrbitIcon className="mx-auto h-12 w-12 text-paper" />
             <h3 className="mt-6 font-display text-xl">LIVE SKY TRACKING</h3>
-            <p className="mt-3 font-mono text-[13px] leading-relaxed text-paper/70">
+            <p className="body-copy mt-3 text-sm text-paper/70">
               Follow real-time positions of planets, satellites, and deep-sky
               objects as they move across your night sky.
             </p>
-          </div>
+          </article>
 
-          <div className="text-center">
+          <article className="text-center">
             <Telescope className="mx-auto h-14 w-auto text-paper" />
             <h3 className="mt-6 font-display text-xl">GUIDED OBSERVING</h3>
-            <p className="mt-3 font-mono text-[13px] leading-relaxed text-paper/70">
+            <p className="body-copy mt-3 text-sm text-paper/70">
               Step-by-step guides help beginners point a telescope with
               confidence, from setup to first light.
             </p>
-          </div>
+          </article>
 
-          <div className="text-center">
+          <article className="text-center">
             <CometIcon className="mx-auto h-12 w-12 text-paper" />
             <h3 className="mt-6 font-display text-xl">COMMUNITY REPORTS</h3>
-            <p className="mt-3 font-mono text-[13px] leading-relaxed text-paper/70">
+            <p className="body-copy mt-3 text-sm text-paper/70">
               Share sightings and discoveries with a growing network of
               amateur astronomers around the world.
             </p>
-          </div>
+          </article>
         </div>
       </section>
 
-      <footer className="border-t border-paper/15 bg-ink px-6 py-12 text-paper sm:px-10 lg:px-14">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-8 md:flex-row md:items-start">
+      <footer className="section section--dark border-t border-paper/15">
+        <div className="container flex flex-col items-center justify-between gap-8 md:flex-row md:items-start">
           <div className="flex items-center gap-2.5">
             <LogoMark className="h-6 w-6 text-paper" />
-            <span className="font-mono text-sm font-bold tracking-widest">
+            <span className="font-mono text-sm font-bold tracking-[0.18em]">
               VOYAGER
             </span>
           </div>
 
-          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          <nav className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3" aria-label="Footer navigation">
             {NAV_LINKS.map((link) => (
-              
-              <a  
-              key={link}
+              <a
+                key={link}
                 href="#"
-                className="font-mono text-[11px] font-bold tracking-widest text-paper/70 hover:text-paper"
+                className="font-mono text-[11px] font-bold tracking-[0.16em] text-paper/70 hover:text-paper"
               >
                 {link.toUpperCase()}
               </a>

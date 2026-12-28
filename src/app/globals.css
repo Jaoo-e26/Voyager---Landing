@@ -5,6 +5,16 @@
   --foreground: #14130f;
   --ink: #14130f;
   --paper: #f4f1e8;
+  --muted: #5f5a4d;
+  --border: #14130f;
+  --accent: #14130f;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
 }
 
 @theme inline {
@@ -12,13 +22,78 @@
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
   --font-body: var(--font-body);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.section {
+  padding-block: var(--space-16);
+  padding-inline: var(--space-6);
+}
+
+.section--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.section-heading {
+  font-family: var(--font-display), sans-serif;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.section-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.body-copy {
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+  color: var(--muted);
 }
