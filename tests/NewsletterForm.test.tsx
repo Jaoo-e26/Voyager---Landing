@@ -56,7 +56,7 @@ describe("NewsletterForm", () => {
     fireEvent.change(input, { target: { value: "valid@example.com" } });
     fireEvent.click(button);
 
-    await screen.findByText(/you're in/i, {}, { timeout: 2000 });
+    await screen.findByText(/demo: your email was accepted/i, {}, { timeout: 2000 });
 
     // Input should be cleared after success
     expect(input).toHaveValue("");
