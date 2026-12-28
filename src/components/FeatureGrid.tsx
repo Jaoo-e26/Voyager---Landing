@@ -1,4 +1,3 @@
-import { CometIcon, OrbitIcon, Telescope } from "@/components/icons";
 import { FEATURE_ITEMS } from "@/data/features";
 
 export function FeatureGrid() {
