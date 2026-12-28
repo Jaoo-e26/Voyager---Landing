@@ -1,5 +1,3 @@
-"use client";
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEventHandler } from "react";
 import type { NavLink } from "@/data/navigation";
@@ -8,42 +6,41 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const closeMenu = useCallback(() => {
-    setOpen(false);
-    requestAnimationFrame(() => buttonRef.current?.focus());
-  }, []);
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (!open) return;
 
-    previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const panel = panelRef.current;
+    if (!panel) return;
+
     const backgroundRoots = Array.from(document.body.children).filter(
-      (element): element is HTMLElement => element instanceof HTMLElement && !element.contains(panelRef.current) && !element.contains(buttonRef.current)
+      (element): element is HTMLElement => element instanceof HTMLElement && !element.contains(panel)
     );
     const previousInert = backgroundRoots.map((element) => element.inert);
     backgroundRoots.forEach((element) => { element.inert = true; });
     document.body.style.overflow = "hidden";
 
-    const getFocusable = () => panelRef.current
-      ? Array.from(panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-      : [];
+    const getFocusable = () => panel.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        closeMenu();
+        setOpen(false);
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = getFocusable();
+      const focusable = Array.from(getFocusable());
       if (!focusable.length) { event.preventDefault(); return; }
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       const active = document.activeElement;
-      if (!panelRef.current?.contains(active)) {
+      if (!panel.contains(active)) {
         event.preventDefault();
         (event.shiftKey ? last : first).focus();
       } else if (event.shiftKey && active === first) {
@@ -62,10 +59,10 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
       backgroundRoots.forEach((element, index) => { element.inert = previousInert[index]; });
       requestAnimationFrame(() => {
         if (buttonRef.current?.isConnected) buttonRef.current.focus();
-        else previousFocusRef.current?.focus();
+        else previousFocus?.focus();
       });
     };
-  }, [open, closeMenu]);
+  }, [open]);
 
   const handleBackdropClick: MouseEventHandler<HTMLDivElement> = (event) => {
     if (event.target === event.currentTarget) closeMenu();
