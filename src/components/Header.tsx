@@ -1,8 +1,9 @@
+import type { NavLink } from "@/data/navigation";
 import { LogoMark } from "@/components/icons";
 import { MobileNav } from "@/components/MobileNav";
 
 interface HeaderProps {
-  links: readonly string[];
+  links: readonly NavLink[];
 }
 
 export function Header({ links }: HeaderProps) {
