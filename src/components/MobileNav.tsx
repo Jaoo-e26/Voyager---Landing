@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { MouseEventHandler } from "react";
 import type { NavLink } from "@/data/navigation";
 
 export function MobileNav({ links }: { links: readonly NavLink[] }) {
@@ -32,7 +33,7 @@ export function MobileNav({ links }: { links: readonly NavLink[] }) {
     };
   }, [open]);
 
-  const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
+  const handleBackdropClick: MouseEventHandler<HTMLDivElement> = (event) => {
     if (event.target === event.currentTarget) {
       setOpen(false);
       buttonRef.current?.focus();
