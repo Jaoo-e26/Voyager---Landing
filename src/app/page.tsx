@@ -1,9 +1,19 @@
+import dynamic from "next/dynamic";
 import { NAV_LINKS } from "@/data/navigation";
 import { Header } from "@/components/Header";
 import { HeroScene } from "@/components/HeroScene";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { LogoMark } from "@/components/icons";
-import { NewsletterForm } from "@/components/NewsletterForm";
+
+const NewsletterForm = dynamic(
+  () => import("@/components/NewsletterForm").then((m) => m.NewsletterForm),
+  {
+    loading: () => (
+      <div className="mx-auto mt-8 h-12 w-full max-w-md animate-pulse rounded-md bg-ink/10" />
+    ),
+    ssr: false,
+  }
+);
 
 export default function Home() {
   return (
